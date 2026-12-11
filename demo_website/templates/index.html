@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shopping Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Shopping Store</h1>
+        <p>Welcome to our online shopping website!</p>
+    </header>
+
+    <section class="products">
+
+        <div class="product">
+            <h2>Laptop</h2>
+            <p>Price: ₹45,000</p>
+            <button onclick="viewProduct('laptop')">
+                View Product
+            </button>
+            <button onclick="buyProduct('laptop')">
+                Buy Now
+            </button>
+        </div>
+
+        <div class="product">
+            <h2>Mobile</h2>
+            <p>Price: ₹20,000</p>
+            <button onclick="viewProduct('mobile')">
+                View Product
+            </button>
+            <button onclick="buyProduct('mobile')">
+                Buy Now
+            </button>
+        </div>
+
+        <div class="product">
+            <h2>Headphones</h2>
+            <p>Price: ₹2,000</p>
+            <button onclick="viewProduct('headphones')">
+                View Product
+            </button>
+            <button onclick="buyProduct('headphones')">
+                Buy Now
+            </button>
+        </div>
+
+    </section>
+
+    <p id="message"></p>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
