@@ -2,3 +2,5 @@ kafka-python
 mysql-connector-python
 pandas
 streamlit
+Flask
+apache-airflow==3.4.1

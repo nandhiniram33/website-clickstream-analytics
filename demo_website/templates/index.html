@@ -1,58 +1,56 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Shopping Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sweet Paradise - Indian Sweets</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
-    <header>
-        <h1>My Shopping Store</h1>
-        <p>Welcome to our online shopping website!</p>
+    <div class="announcement">Free delivery on demo orders above ₹1,000 · Freshly packed with care</div>
+    <header class="topbar">
+        <nav class="navbar" aria-label="Main navigation">
+            <button class="brand" type="button" onclick="goHome()" aria-label="Sweet Paradise home">
+                <span class="brand-mark">SP</span>
+                <span><strong>Sweet Paradise</strong><small>Indian Mithai House</small></span>
+            </button>
+            <div class="nav-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="Search sweets, flavours or categories..." aria-label="Search sweets">
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="nav-button" onclick="showOrders()" aria-label="View orders">My Orders</button>
+                <button type="button" class="cart-button" onclick="openCart()" aria-label="Open cart">
+                    <span class="cart-icon">Bag</span>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
     </header>
 
-    <section class="products">
+    <main id="app"></main>
 
-        <div class="product">
-            <h2>Laptop</h2>
-            <p>Price: ₹45,000</p>
-            <button onclick="viewProduct('laptop')">
-                View Product
-            </button>
-            <button onclick="buyProduct('laptop')">
-                Buy Now
-            </button>
-        </div>
+    <div id="productModal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" onclick="closeProductModal()"></div>
+        <section class="modal-panel product-modal-panel" role="dialog" aria-modal="true" aria-label="Product details">
+            <button class="modal-close" type="button" onclick="closeProductModal()" aria-label="Close">×</button>
+            <div id="productModalContent"></div>
+        </section>
+    </div>
 
-        <div class="product">
-            <h2>Mobile</h2>
-            <p>Price: ₹20,000</p>
-            <button onclick="viewProduct('mobile')">
-                View Product
-            </button>
-            <button onclick="buyProduct('mobile')">
-                Buy Now
-            </button>
-        </div>
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+        <div class="drawer-backdrop" onclick="closeCart()"></div>
+        <section class="drawer-panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+            <div id="cartContent"></div>
+        </section>
+    </aside>
 
-        <div class="product">
-            <h2>Headphones</h2>
-            <p>Price: ₹2,000</p>
-            <button onclick="viewProduct('headphones')">
-                View Product
-            </button>
-            <button onclick="buyProduct('headphones')">
-                Buy Now
-            </button>
-        </div>
-
-    </section>
-
-    <p id="message"></p>
-
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>
+        window.SWEET_PARADISE_PRODUCTS = {{ products|tojson }};
+        window.SWEET_PARADISE_CATEGORIES = {{ categories|tojson }};
+    </script>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>

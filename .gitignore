@@ -5,3 +5,4 @@ config.py
 analytics.json
 .env
 *.log
+logs/
