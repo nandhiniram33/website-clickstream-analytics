@@ -1,4 +1,4 @@
-# Sweet Paradise and Clickstream Analytics
+﻿# Sweet Paradise and Clickstream Analytics
 
 ## Project overview
 
